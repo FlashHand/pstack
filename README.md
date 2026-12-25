@@ -55,6 +55,8 @@ hermes skills install backnotprop/pstack/<name>
 
 The [Hermes adapter](./docs/harness/hermes.md) maps pstack's Cursor names to Hermes's tools, models and paths.
 
+In Dozin, install the repo with the `skill_install` tool. The [Dozin adapter](./docs/harness/dozin.md) maps pstack's Cursor names to Dozin's tools, models and paths.
+
 ## Skills
 
 Cursor's original README is [further down this page](#pstack).
