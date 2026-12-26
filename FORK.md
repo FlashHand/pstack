@@ -1,6 +1,6 @@
 # Syncing this fork
 
-This repo forks [`backnotprop/pstack`](https://github.com/backnotprop/pstack) and adds Dozin support: `docs/harness/dozin.md`, plus Dozin lines in `poteto-mode`, `recall`, `automate-me` and `README.md`.
+This repo forks [`backnotprop/pstack`](https://github.com/backnotprop/pstack) and adds Dozin support: `docs/harness/dozin.md`, plus Dozin lines in `poteto-mode`, `recall`, `automate-me`, `setup-pstack` and `README.md`.
 
 `main` is `backnotprop/pstack` `main` plus these edits. Merge upstream into it; never copy upstream files over `main`, which erases the edits.
 

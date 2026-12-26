@@ -19,6 +19,7 @@ pstack's defaults are Cursor slugs, such as `claude-opus-5-5-high-fast`. A slug 
 
 - Keep the family and the effort. A slug becomes the closest model of its family that your tool can run. Its effort token goes in your tool's effort setting. Drop what your tool can't set, such as `-fast`.
 - If your tool takes the model and the effort as separate fields, write the value as `<model> <effort>`. In Claude Code, the `Agent` tool takes a family alias (`opus`, `sonnet`, `haiku`, `fable`) as `model` and a level as `effort`, and it rejects a Cursor slug. So `claude-opus-5-5-xhigh-fast` is `opus xhigh`, `claude-opus-5-5-high-fast` is `opus high`, and `claude-fable-5-2-high` is `fable high`.
+- In Dozin, `workflow_add_task` and `agent()` in `workflow_run` take `provider/model` from the user's model list, with the level as a `:level` suffix. Write `provider/model:level`. So `claude-opus-5-5-high-fast` is `claude-agent/claude-opus-5-5:high` and `gemini-4-neon-xhigh` is `gemini-agent/gemini-4-neon:xhigh`. See `docs/harness/dozin.md`.
 - If your tool has no effort setting, write the model alone. The budget in step 3 leaves it as is.
 - A slug whose family your tool can't run, such as a `gemini-*` slug in Claude Code, becomes `inherit-parent`.
 
@@ -28,7 +29,7 @@ The effort is the last token, so the budget in step 3 moves it as written. Where
 
 ### 1. Detect available models
 
-Enumerate the model slugs you can pass to a subagent in this session (Cursor `Task`, Claude Code `Agent`, OpenCode `task`, Codex `spawn_agent`). That is the dependable source. If your harness also has a command that lists the user's models, prefer it for completeness (for example `opencode models` or `pi --list-models`). If you cannot detect any, ask the user to paste the slugs they have access to. Never write a real slug you have not confirmed is available. The aliases `inherit-parent` and `auto` are always valid even though they are not detected slugs. Outside Cursor, the detected values are the models your subagent tool accepts, each paired with each effort level it accepts at `xhigh` or below. In Claude Code, those are the `model` and `effort` values of the `Agent` tool schema.
+Enumerate the model slugs you can pass to a subagent in this session (Cursor `Task`, Claude Code `Agent`, OpenCode `task`, Codex `spawn_agent`). That is the dependable source. If your harness also has a command that lists the user's models, prefer it for completeness (for example `opencode models` or `pi --list-models`). If you cannot detect any, ask the user to paste the slugs they have access to. Never write a real slug you have not confirmed is available. The aliases `inherit-parent` and `auto` are always valid even though they are not detected slugs. Outside Cursor, the detected values are the models your subagent tool accepts, each paired with each effort level it accepts at `xhigh` or below. In Claude Code, those are the `model` and `effort` values of the `Agent` tool schema. In Dozin, those are the `provider/model` entries of the user's model list, each at `low` to `xhigh`.
 
 ### 2. Load current state
 
@@ -103,6 +104,12 @@ arena runners: fable high, opus high, inherit-parent
 arena cross-judge pool: opus high, inherit-parent
 swarm workers: opus high
 interrogate reviewers: fable high, opus high, inherit-parent
+```
+
+In Dozin, the added comment line is:
+
+```
+# A value `provider/model:level`, such as `claude-agent/claude-opus-5-5:high`, is a model from the user's model list and its reasoning level. Pass it whole as `model` on `workflow_add_task` or `agent()`.
 ```
 
 ### 6. Confirm

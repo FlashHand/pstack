@@ -28,7 +28,14 @@ Install the repo with Dozin's `skill_install` tool: give it `https://github.com/
 | `run_in_background: true` | Default. Both tools return at once. |
 | `resume` | Not available. Start a fresh worker with the original brief and the prior worker's report; `parentRunId` on `workflow_add_task` adds a prior run as context. |
 
-Workers get `read`, `bash`, `edit`, `write`, `grep`, `find`, `ls`, `web_search` and `web_fetch`. They have no browser, skill or integration tools, and they cannot start workflows, so a nested fan-out runs from the main chat.
+Workers get `read`, `bash`, `edit`, `write`, `grep`, `find`, `ls`, `web_search` and `web_fetch`. They have no browser, skill or integration tools, and they cannot start workflows, so a nested fan-out runs from a chat.
+
+## Multiverse child chats
+
+| Case | Dozin |
+| --- | --- |
+| A child chat runs a panel or fan-out (**arena**, **interrogate**, **swarm**) | A child chat is a full chat and calls `workflow_add_task` and `workflow_run` itself. It starts the panel; never hand the panel to a worker. |
+| The main chat assigns a pstack skill | Skills marked `disable-model-invocation: true` are not in a child chat's skill list. Name `<pstack>/skills/<name>/SKILL.md` and `~/.agents/pstack-models.md` in the task, so the child reads both files. |
 
 ## Models
 
